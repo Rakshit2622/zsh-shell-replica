@@ -1,34 +1,72 @@
-[![progress-banner](https://backend.codecrafters.io/progress/shell/0e7ddc1f-d524-4111-9ddd-240606e16298)](https://app.codecrafters.io/users/codecrafters-bot?r=2qF)
+# ZSH Shell Replica
 
-This is a starting point for Python solutions to the
-["Build Your Own Shell" Challenge](https://app.codecrafters.io/courses/shell/overview).
+A custom shell implementation written in Python that replicates core ZSH/POSIX shell functionality from scratch.
 
-In this challenge, you'll build your own POSIX compliant shell that's capable of
-interpreting shell commands, running external programs and builtin commands like
-cd, pwd, echo and more. Along the way, you'll learn about shell command parsing,
-REPLs, builtin commands, and more.
+## Features
 
-**Note**: If you're viewing this repo on GitHub, head over to
-[codecrafters.io](https://codecrafters.io) to try the challenge.
+- **Built-in Commands**: `echo`, `cd`, `pwd`, `type`, `exit`, `history`
+- **Pipe Support**: Chain commands with `|` (e.g., `ls | grep .py | sort`)
+- **Output Redirection**: `>`, `>>`, `1>`, `1>>`, `2>`, `2>>` for stdout/stderr
+- **Shell Tokenizer**: Handles single quotes, double quotes, and backslash escaping
+- **Tab Autocomplete**: Completes built-in commands, PATH executables, and file/directory paths
+- **Command History**: Persistent history with `HISTFILE` support (`-r`, `-w`, `-a` flags)
+- **External Command Execution**: Runs any executable found in `PATH`
 
-# Passing the first stage
+## Getting Started
 
-The entry point for your `shell` implementation is in `app/main.py`. Study and
-uncomment the relevant code, and push your changes to pass the first stage:
+### Prerequisites
+
+- Python 3.12+
+- [uv](https://github.com/astral-sh/uv) (Python package manager)
+
+### Run
 
 ```sh
-git commit -am "pass 1st stage" # any msg
-git push origin master
+./your_program.sh
 ```
 
-Time to move on to the next stage!
+Or directly:
 
-# Stage 2 & beyond
+```sh
+uv run python -m app.main
+```
 
-Note: This section is for stages 2 and beyond.
+### Usage
 
-1. Ensure you have `uv` installed locally
-1. Run `./your_program.sh` to run your program, which is implemented in
-   `app/main.py`.
-1. Commit your changes and run `git push origin master` to submit your solution
-   to CodeCrafters. Test output will be streamed to your terminal.
+```
+$ echo hello world
+hello world
+$ pwd
+/Users/you/zsh-shell-replica
+$ type echo
+echo is a shell builtin
+$ ls | grep .py
+main.py
+$ echo hello > output.txt
+$ history 3
+1 echo hello world
+2 pwd
+3 type echo
+$ exit
+```
+
+## Project Structure
+
+```
+├── app/
+│   ├── __init__.py
+│   └── main.py          # Shell implementation
+├── pyproject.toml
+├── your_program.sh      # Entry point script
+└── README.md
+```
+
+## How It Works
+
+The shell runs a REPL (Read-Eval-Print Loop) that:
+
+1. **Reads** input with `readline` (providing tab completion and line editing)
+2. **Tokenizes** the input using a custom parser that handles quoting and escaping
+3. **Routes** commands to built-in handlers or external executables
+4. **Handles** pipes by chaining subprocesses and built-in commands
+5. **Redirects** stdout/stderr to files when operators like `>` or `2>` are used
